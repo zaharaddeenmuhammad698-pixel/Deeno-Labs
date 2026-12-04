@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deeno Labs – Shop ordering demo</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#16231f;--mute:#5d6b66;--line:#dfe5e1;--brand:#0f5257;--on-brand:#fff;--accent:#f0a500;--ok:#1d7a46;--warn:#9a5b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--card:#17221f;--ink:#eaf1ee;--mute:#9db0a9;--line:#2a3a35;--brand:#46c2b4;--on-brand:#06201d;--ok:#5fd18c;--warn:#f0b84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1715;--card:#17221f;--ink:#eaf1ee;--mute:#9db0a9;--line:#2a3a35;--brand:#46c2b4;--on-brand:#06201d;--ok:#5fd18c;--warn:#f0b84a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;padding-bottom:96px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.top{background:var(--brand);color:var(--on-brand)}
+.top .wrap{padding-top:14px}
+.brand{font-weight:700;font-size:17px}.brand span{font-weight:400;opacity:.8;margin-left:6px}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tabs button{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;padding:10px 6px;border-radius:10px 10px 0 0;opacity:.8;cursor:pointer}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1;font-weight:600}
+#badge{background:var(--accent);color:#1b1300;border-radius:99px;padding:1px 8px;font-size:13px;margin-left:4px}
+h1{font-size:26px;line-height:1.2;margin:22px 0 4px}
+h2{font-size:20px;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 16px}
+.item,.order,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item small{display:block;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.qty i{min-width:18px;text-align:center;font-style:normal;font-weight:600}
+.btn{border:0;background:var(--brand);color:var(--on-brand);font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.cartbar .in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.err{color:#c0392b;min-height:22px;margin:8px 0 0}
+.row{display:flex;justify-content:space-between;gap:10px}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px}
+.pill{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
+.s-New{color:var(--warn)}.s-Confirmed{color:var(--brand)}.s-Delivered{color:var(--ok)}
+.order ul{margin:8px 0;padding-left:18px}
+.order .btn{margin-top:6px;width:100%}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">Deeno Labs</a><span>shop demo</span></div>
+<nav class="tabs">
+<button id="t-shop" class="on" data-act="tab" data-tab="shop">Customer view</button>
+<button id="t-dash" data-act="tab" data-tab="dash">Owner dashboard <b id="badge" hidden>0</b></button>
+</nav></div></header>
+
+<main class="wrap">
+<section id="shop">
+<h1>Sample Shop, Bauchi</h1>
+<p class="sub">Choose what you want and send your order. The shop owner sees it right away.</p>
+<div id="list"></div>
+
+<div id="checkout" hidden>
+<h2>Your order</h2>
+<div class="panel" id="summary"></div>
+<label for="f-name">Your name</label><input id="f-name" autocomplete="name">
+<label for="f-phone">Phone number</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="0801 234 5678">
+<label for="f-addr">Delivery address</label><textarea id="f-addr" rows="2"></textarea>
+<p class="err" id="err" role="alert"></p>
+<div class="row"><button class="btn alt" data-act="back">Back</button><button class="btn" data-act="send">Send order</button></div>
+</div>
+
+<div id="done" hidden>
+<div class="panel">
+<h2 style="margin-top:0" id="done-title"></h2>
+<p>The shop will confirm your order soon. To see it from the owner’s side, open the Owner dashboard tab.</p>
+<button class="btn" data-act="again">Make another order</button>
+</div></div>
+</section>
+
+<section id="dash" hidden>
+<h1>Orders</h1>
+<p class="sub">Every order in one place. Tap the button on an order to move it forward.</p>
+<div class="stats" id="stats"></div>
+<div id="orders"></div>
+<button class="btn alt" data-act="clear" style="margin-top:8px">Clear demo orders</button>
+</section>
+</main>
+
+<div class="cartbar" id="bar" hidden><div class="in">
+<div><b id="bar-count"></b><div class="mute" id="bar-total"></div></div>
+<button class="btn" data-act="checkout">Place order</button></div></div>
+
+<script>
+const PRODUCTS=[{id:1,n:'Meat pie',p:700},{id:2,n:'Chicken and chips',p:3500},{id:3,n:'Jollof rice with chicken',p:3000},{id:4,n:'Puff puff (10 pieces)',p:1000},{id:5,n:'Zobo drink',p:500},{id:6,n:'Suya (per stick)',p:1500}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const naira=n=>'₦'+n.toLocaleString('en-NG');
+let mem=[];
+function load(){try{return JSON.parse(localStorage.getItem('deeno_orders')||'[]')}catch(e){return mem}}
+let orders=load(),cart={},step='browse',tab='shop';
+function save(){mem=orders;try{localStorage.setItem('deeno_orders',JSON.stringify(orders))}catch(e){}}
+const lines=()=>PRODUCTS.filter(p=>cart[p.id]).map(p=>({n:p.n,q:cart[p.id],p:p.p}));
+const total=()=>lines().reduce((a,l)=>a+l.p*l.q,0);
+const count=()=>lines().reduce((a,l)=>a+l.q,0);
+const NEXT={New:'Confirmed',Confirmed:'Delivered'};
+const BTN={New:'Confirm order',Confirmed:'Mark as delivered'};
+
+function render(){
+  $('#shop').hidden=tab!=='shop';$('#dash').hidden=tab!=='dash';
+  $('#t-shop').classList.toggle('on',tab==='shop');$('#t-dash').classList.toggle('on',tab==='dash');
+  const nNew=orders.filter(o=>o.status==='New').length;
+  $('#badge').hidden=!nNew;$('#badge').textContent=nNew;
+  $('#list').hidden=step!=='browse';$('#checkout').hidden=step!=='checkout';$('#done').hidden=step!=='done';
+  $('#list').innerHTML=PRODUCTS.map(p=>`<div class="item"><div><b>${esc(p.n)}</b><small>${naira(p.p)}</small></div><div class="qty"><button aria-label="Remove one ${esc(p.n)}" data-act="qty" data-id="${p.id}" data-d="-1">−</button><i>${cart[p.id]||0}</i><button aria-label="Add one ${esc(p.n)}" data-act="qty" data-id="${p.id}" data-d="1">+</button></div></div>`).join('');
+  $('#bar').hidden=!(tab==='shop'&&step==='browse'&&count()>0);
+  $('#bar-count').textContent=count()+(count()===1?' item':' items');$('#bar-total').textContent=naira(total());
+  $('#summary').innerHTML=lines().map(l=>`<div class="row"><span>${l.q} × ${esc(l.n)}</span><span>${naira(l.p*l.q)}</span></div>`).join('')+`<div class="row" style="margin-top:8px"><b>Total</b><b>${naira(total())}</b></div>`;
+  const c={New:0,Confirmed:0,Delivered:0};orders.forEach(o=>c[o.status]++);
+  $('#stats').innerHTML=Object.keys(c).map(k=>`<div><b>${c[k]}</b><span class="mute">${k}</span></div>`).join('');
+  $('#orders').innerHTML=orders.length?orders.map(o=>`<div class="order"><div class="row"><b>#${o.id} · ${esc(o.name)}</b><span class="pill s-${o.status}">${o.status}</span></div><div class="mute">${esc(o.phone)} · ${new Date(o.at).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'})}</div><ul>${o.items.map(l=>`<li>${l.q} × ${esc(l.n)}</li>`).join('')}</ul><div class="mute">Deliver to: ${esc(o.addr)}</div><div class="row" style="margin-top:6px"><b>${naira(o.total)}</b></div>${NEXT[o.status]?`<button class="btn" data-act="adv" data-id="${o.id}">${BTN[o.status]}</button>`:''}</div>`).join(''):'<div class="empty">No orders yet. Place one in the Customer view and it will appear here.</div>';
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=+b.dataset.id;
+  if(a==='tab'){tab=b.dataset.tab}
+  else if(a==='qty'){cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d)}
+  else if(a==='checkout'){step='checkout';window.scrollTo(0,0)}
+  else if(a==='back'){step='browse'}
+  else if(a==='again'){step='browse'}
+  else if(a==='adv'){const o=orders.find(x=>x.id===id);if(o&&NEXT[o.status]){o.status=NEXT[o.status];save()}}
+  else if(a==='clear'){orders=[];save()}
+  else if(a==='send'){
+    const name=$('#f-name').value.trim(),phone=$('#f-phone').value.trim(),addr=$('#f-addr').value.trim();
+    if(!name||phone.replace(/\D/g,'').length<7||!addr){$('#err').textContent='Add your name, a valid phone number, and your delivery address.';return}
+    $('#err').textContent='';
+    const o={id:1001+orders.length,name,phone,addr,items:lines(),total:total(),status:'New',at:Date.now()};
+    orders.unshift(o);save();cart={};step='done';
+    $('#done-title').textContent='Order #'+o.id+' sent';
+  }
+  render();
+});
+render();
+</script>
+</body>
+</html>
