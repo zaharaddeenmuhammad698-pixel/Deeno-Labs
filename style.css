@@ -1,0 +1,427 @@
+/* Deeno Labs - style.css
+   Colors are CSS variables in :root. Dark mode is handled by prefers-color-scheme. */
+
+:root {
+  --bg:#f6f7fb;
+  --card:#fff;
+  --ink:#16213a;
+  --mute:#56607a;
+  --line:#dde1ec;
+  --brand:#243b8f;
+  --on-brand:#fff;
+  --sun:#ffb703;
+  --ok:#18794e;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0e1424;
+    --card:#171f36;
+    --ink:#eef1fa;
+    --mute:#a3adc6;
+    --line:#2a3555;
+    --brand:#8ea2ff;
+    --on-brand:#0c1230;
+    --ok:#4cd08f;
+    color-scheme:dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:#0e1424;
+  --card:#171f36;
+  --ink:#eef1fa;
+  --mute:#a3adc6;
+  --line:#2a3555;
+  --brand:#8ea2ff;
+  --on-brand:#0c1230;
+  --ok:#4cd08f;
+  color-scheme:dark;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:env(safe-area-inset-top,0px);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+
+.wrap {
+  max-width:720px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+h1,
+h2,
+h3 {
+  font-family:Rockwell,"Roboto Slab",Georgia,serif;
+  line-height:1.15;
+  margin:0;
+}
+
+h1 {
+  font-size:clamp(34px,8vw,52px);
+  letter-spacing:-.02em;
+}
+
+h2 {
+  font-size:28px;
+  margin-bottom:6px;
+}
+
+h3 {
+  font-size:19px;
+  margin-bottom:6px;
+}
+
+section {
+  padding:44px 0 8px;
+}
+
+.lead {
+  font-size:19px;
+  color:var(--mute);
+  margin:14px 0 22px;
+  max-width:34em;
+}
+
+.sub {
+  color:var(--mute);
+  margin:0 0 18px;
+}
+
+.btn {
+  display:inline-block;
+  border:0;
+  background:var(--brand);
+  color:var(--on-brand);
+  font:inherit;
+  font-weight:600;
+  padding:13px 22px;
+  border-radius:12px;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.btn.alt {
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+.btns {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline:3px solid var(--sun);
+  outline-offset:2px;
+}
+
+header.top {
+  padding:16px 0;
+}
+
+.logo {
+  font-family:Rockwell,"Roboto Slab",Georgia,serif;
+  font-weight:700;
+  font-size:20px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo svg {
+  width:42px;
+  height:42px;
+  flex:none;
+}
+
+.logo span {
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+
+.logo span em {
+  font-style:normal;
+  font-weight:400;
+  opacity:.85;
+}
+
+.hero {
+  padding-top:20px;
+}
+
+.ticket {
+  margin-top:30px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:6px solid var(--sun);
+  border-radius:14px;
+  padding:16px;
+  max-width:380px;
+  transform:rotate(-1.5deg);
+  box-shadow:0 10px 24px rgba(22,33,58,.12);
+}
+
+.ticket .r {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:15px;
+}
+
+.ticket .t {
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.ticket .ok {
+  color:var(--ok);
+  font-weight:700;
+}
+
+.ticket small {
+  color:var(--mute);
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:12px;
+}
+
+.card p {
+  margin:4px 0;
+}
+
+.card b {
+  color:var(--brand);
+}
+
+.tag {
+  display:inline-block;
+  font-size:14px;
+  color:var(--mute);
+  margin-bottom:6px;
+}
+
+.what {
+  display:grid;
+  gap:12px;
+}
+
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.steps li {
+  counter-increment:s;
+  position:relative;
+  padding:0 0 18px 52px;
+}
+
+.steps li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:0;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--brand);
+  color:var(--on-brand);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+
+.steps li::after {
+  content:"";
+  position:absolute;
+  left:17px;
+  top:40px;
+  bottom:2px;
+  width:2px;
+  background:var(--line);
+}
+
+.steps li:last-child::after {
+  display:none;
+}
+
+.steps b {
+  display:block;
+}
+
+label {
+  display:block;
+  font-weight:600;
+  margin:14px 0 4px;
+}
+
+input,
+select,
+textarea {
+  width:100%;
+  font:inherit;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+}
+
+.err {
+  color:#c0392b;
+  min-height:24px;
+  margin:8px 0;
+}
+
+.sent {
+  display:none;
+  margin-top:14px;
+  border-left:4px solid var(--ok);
+}
+
+footer {
+  padding:36px 0 48px;
+  color:var(--mute);
+}
+
+@media(min-width:640px) {
+  .what {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+body {
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+
+.herobg {
+  background:radial-gradient(circle at 85% 10%,rgba(255,183,3,.28),transparent 42%),linear-gradient(135deg,#131c33,#243b8f);
+  color:#fff;
+  padding-bottom:44px;
+  position:relative;
+  overflow:hidden;
+}
+
+.herobg::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px);
+  pointer-events:none;
+}
+
+.herobg .wrap {
+  position:relative;
+}
+
+.herobg .logo,
+.herobg h1 {
+  color:#fff;
+}
+
+.herobg .lead {
+  color:#d5dcf2;
+}
+
+.herobg .btn {
+  background:var(--sun);
+  color:#1b1300;
+}
+
+.herobg .btn.alt {
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.45);
+}
+
+.vis {
+  display:flex;
+  align-items:flex-end;
+  margin-top:32px;
+}
+
+.phone {
+  width:150px;
+  flex:none;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.35));
+}
+
+.vis .ticket {
+  margin:0 0 22px -26px;
+  color:#16213a;
+  background:#fff;
+}
+
+.thumb {
+  height:120px;
+  border-radius:10px;
+  margin-bottom:12px;
+  display:grid;
+  place-items:center;
+  background:var(--img,none) center/cover,linear-gradient(135deg,var(--a),var(--b));
+}
+
+.t1 {
+  --a:#c2410c;
+  --b:#f59e0b;
+}
+
+.t2 {
+  --a:#6d28d9;
+  --b:#db2777;
+}
+
+.t3 {
+  --a:#0f766e;
+  --b:#2dd4bf;
+}
+
+.t4 {
+  --a:#1d4ed8;
+  --b:#243b8f;
+}
+
+footer {
+  background:#131c33;
+  color:#c3cbe3;
+  margin-top:44px;
+}
+
+footer b {
+  color:#fff;
+}
