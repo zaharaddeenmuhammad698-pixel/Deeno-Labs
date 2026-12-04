@@ -687,3 +687,65 @@ header.top .wrap {
   width: 30px;
   height: 30px;
 }
+
+/* ---------- Colour mode button (light / dark) ---------- */
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.theme-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.theme-btn .i-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-btn .i-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-btn .i-moon {
+  display: none;
+}
+
+/* Smaller header controls on narrow phones so everything fits */
+@media (max-width: 480px) {
+  .logo span {
+    font-size: 18px;
+  }
+
+  .logo svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tools {
+    gap: 6px;
+  }
+
+  .lang-btn,
+  .menu-btn,
+  .theme-btn {
+    height: 40px;
+  }
+
+  .menu-btn,
+  .theme-btn {
+    width: 40px;
+  }
+
+  .lang-btn {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}
