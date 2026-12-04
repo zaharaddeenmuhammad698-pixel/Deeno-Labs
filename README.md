@@ -27,7 +27,7 @@ Open `index.html` in a browser. No install or build step is needed.
 | What to change | Where |
 | --- | --- |
 | Hausa wording | `translations.js` (change the text after the colon) |
-| Colors | `:root` at the top of `style.css` |
+| Colors | `:root` (light) and `:root[data-theme="dark"]` (dark) at the top of `style.css` |
 | Text, projects, About section | `index.html` |
 | WhatsApp number | `const WA` at the top of `script.js` (country code, no `+`) |
 | Add a project photo | Put the image in `images/`, then add `style="--img:url(images/name.jpg)"` to that project's `thumb` div in `index.html` |
