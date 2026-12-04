@@ -8,7 +8,9 @@ Website for Deeno Labs, a company in Bauchi, Nigeria that builds apps for shops,
 deeno-labs/
 ├── index.html   Page structure and text
 ├── style.css    All styling (colors are variables at the top, in :root)
-├── script.js    Request form: opens WhatsApp, optional save to a list
+├── script.js    Menu, language switch, request form (WhatsApp, optional save to a list)
+├── translations.js  Hausa text (key = English text, value = Hausa)
+├── favicon.svg  Browser tab icon
 ├── demo.html    Live shop ordering demo (opened from "Our work")
 ├── logo.svg     Deeno Labs logo
 └── images/      (add your own photos here later)
@@ -24,6 +26,7 @@ Open `index.html` in a browser. No install or build step is needed.
 
 | What to change | Where |
 | --- | --- |
+| Hausa wording | `translations.js` (change the text after the colon) |
 | Colors | `:root` at the top of `style.css` |
 | Text, projects, About section | `index.html` |
 | WhatsApp number | `const WA` at the top of `script.js` (country code, no `+`) |
