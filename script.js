@@ -62,3 +62,23 @@ function setLang(lang) {
 
 langBtn.addEventListener('click', () => setLang(document.documentElement.lang === 'ha' ? 'en' : 'ha'));
 try { if (localStorage.getItem('deeno_lang') === 'ha') setLang('ha'); } catch (e) {}
+
+// Colour mode (light / dark). Starts from the phone setting, then remembers the visitor's choice.
+const themeBtn = document.getElementById('theme-btn');
+const root = document.documentElement;
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function showTheme(theme) {
+  root.dataset.theme = theme;
+  const dark = theme === 'dark';
+  themeBtn.setAttribute('aria-pressed', dark);
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+showTheme(root.dataset.theme || (systemDark.matches ? 'dark' : 'light'));
+
+themeBtn.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  showTheme(next);
+  try { localStorage.setItem('deeno_theme', next); } catch (e) {}
+});
